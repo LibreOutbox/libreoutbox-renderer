@@ -1,0 +1,32 @@
+# Dependencies and build output
+/node_modules
+/dist
+/coverage
+*.tsbuildinfo
+*.tgz
+.eslintcache
+
+# Release workflow scratch files, if run locally
+/digests
+/sbom.cdx.json
+
+# Secrets and local configuration: never commit these
+.env*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+*.bundle
+.npmrc.local
+
+# Logs
+*.log
+npm-debug.log*
+
+# Editors, tools and operating systems
+.DS_Store
+.vscode/*
+.idea/
+.claude/settings.local.json

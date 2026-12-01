@@ -1,0 +1,61 @@
+{
+  "name": "libreoutbox-renderer",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Stateless Handlebars rendering service for LibreOutbox.",
+  "license": "AGPL-3.0-only",
+  "homepage": "https://libreoutbox.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/libreoutbox/libreoutbox-renderer.git"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=26.0.0",
+    "npm": ">=11.10.0"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "dev": "node --watch src/main.ts",
+    "start": "npm run build && node dist/main.js",
+    "lint": "eslint --max-warnings=0",
+    "lint:fix": "eslint --fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "typecheck": "tsc --noEmit",
+    "openapi": "node scripts/generate-openapi.ts",
+    "openapi:check": "node scripts/generate-openapi.ts --check",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "bench": "npm run build && node scripts/benchmark.ts",
+    "check": "npm run format:check && npm run lint && npm run typecheck && npm run openapi:check && npm run test:coverage"
+  },
+  "dependencies": {
+    "@elastic/ecs-pino-format": "1.5.0",
+    "@opentelemetry/api": "1.10.0",
+    "@opentelemetry/instrumentation": "0.301.2",
+    "@opentelemetry/instrumentation-http": "0.301.2",
+    "@opentelemetry/instrumentation-pino": "0.71.0",
+    "@opentelemetry/resources": "3.1.1",
+    "@opentelemetry/sdk-node": "0.301.2",
+    "@opentelemetry/semantic-conventions": "1.45.0",
+    "fastify": "5.12.8",
+    "handlebars": "4.7.10",
+    "parse5": "8.1.1",
+    "pino": "10.4.0",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@types/node": "26.6.6",
+    "@vitest/coverage-v8": "5.1.1",
+    "eslint": "10.15.0",
+    "eslint-config-prettier": "10.1.8",
+    "eslint-plugin-import-x": "4.18.1",
+    "prettier": "3.10.1",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.73.0",
+    "vitest": "5.1.1",
+    "yaml": "2.9.1"
+  }
+}
