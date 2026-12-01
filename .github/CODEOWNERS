@@ -1,0 +1,4 @@
+# Members of the maintainers team review every change; workflows and legal texts in particular.
+* @libreoutbox/maintainers
+/.github/ @libreoutbox/maintainers
+/legal/ @libreoutbox/maintainers

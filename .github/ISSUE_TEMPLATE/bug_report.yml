@@ -1,0 +1,35 @@
+name: Bug report
+description: Something does not work as documented.
+labels: ["bug", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting! **Security problems must not be reported here**; see SECURITY.md.
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: Renderer version or image tag.
+      placeholder: ghcr.io/libreoutbox/libreoutbox-renderer:1.0.0
+    validations:
+      required: true
+  - type: dropdown
+    id: deployment
+    attributes:
+      label: Deployment
+      options: [Docker Compose, Kubernetes, Other container runtime, From source]
+    validations:
+      required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: Steps to reproduce, expected and actual behaviour. Remove secrets, personal data and private template content.
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant logs
+      render: shell

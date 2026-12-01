@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a security vulnerability
+    url: https://github.com/libreoutbox/libreoutbox-renderer/security/advisories/new
+    about: Please report vulnerabilities privately.
+  - name: Questions and discussions
+    url: https://github.com/libreoutbox/libreoutbox-renderer/discussions
+    about: Ask questions and share ideas.
