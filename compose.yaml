@@ -1,0 +1,58 @@
+# Example: two renderer replicas on an internal network, reachable only by the backend, with a
+# read-only file system, no capabilities and resource limits.
+#
+#   docker compose up -d --build
+#
+# The backend calls http://renderer:8090 (Docker DNS round-robins the service name across replicas;
+# the backend client retries another replica on 503 or connection errors).
+name: libreoutbox-renderer-example
+
+services:
+  renderer:
+    build: .
+    image: libreoutbox-renderer:local
+    deploy:
+      replicas: 2
+      resources:
+        limits:
+          cpus: "2"
+          memory: 1g
+          pids: 256
+        reservations:
+          cpus: "1"
+          memory: 256m
+    environment:
+      # Match the CPU limit so concurrent batches never oversubscribe the container.
+      LIBREOUTBOX_RENDERER_MAX_CONCURRENCY: "2"
+      LIBREOUTBOX_RENDERER_WARM_PROCESSES: "2"
+      # Optional on a dedicated internal network; set it when the network is shared.
+      # LIBREOUTBOX_RENDERER_TOKEN: ${LIBREOUTBOX_RENDERER_TOKEN:?set a random token of 32+ characters}
+      # Optional OpenTelemetry export to any OTLP endpoint (standard OTEL_* variables); unset disables it.
+      # OTEL_EXPORTER_OTLP_ENDPOINT: ${OTEL_EXPORTER_OTLP_ENDPOINT}
+      # OTEL_EXPORTER_OTLP_HEADERS: ${OTEL_EXPORTER_OTLP_HEADERS}
+      # OTEL_EXPORTER_OTLP_PROTOCOL: ${OTEL_EXPORTER_OTLP_PROTOCOL:-http/protobuf}
+    read_only: true
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    user: "65532:65532"
+    # No `ports:`: nothing is published on the host.
+    networks: [renderer]
+    # Uncomment if your Compose version does not apply the image HEALTHCHECK:
+    # healthcheck:
+    #   test: ["CMD", "/nodejs/bin/node", "/app/dist/healthcheck.js"]
+    #   interval: 30s
+    #   timeout: 5s
+    #   retries: 3
+    stop_grace_period: 35s
+
+  # Stand-in for the LibreOutbox backend: the only service that can reach the renderer.
+  backend:
+    image: curlimages/curl:8.23.0@sha256:3fb7e13e5d179a845c97d78204f3f1064d1907037f26a3ebf91710571151fd93
+    command: ["sh", "-c", "sleep infinity"]
+    networks: [renderer]
+
+networks:
+  renderer:
+    # internal: no route to the outside world, so render containers have no egress at all.
+    internal: true

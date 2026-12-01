@@ -1,0 +1,11 @@
+# Allowlist: the build context contains only what the Dockerfile copies, so nothing else (secrets,
+# local configuration, .git, tests) can ever end up in an image layer or the build cache.
+*
+!package.json
+!package-lock.json
+!.npmrc
+!tsconfig.json
+!tsconfig.build.json
+!src/
+src/**/*.test.ts
+**/.DS_Store
