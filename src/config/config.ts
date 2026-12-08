@@ -51,7 +51,7 @@ function schema(cpus: number) {
       (env) =>
         env.LIBREOUTBOX_RENDERER_WARM_PROCESSES <= env.LIBREOUTBOX_RENDERER_MAX_CONCURRENCY * 2,
       {
-        message: "must not exceed twice LIBREOUTBOX_RENDERER_MAX_CONCURRENCY",
+        error: "must not exceed twice LIBREOUTBOX_RENDERER_MAX_CONCURRENCY",
         path: ["LIBREOUTBOX_RENDERER_WARM_PROCESSES"],
       },
     );
