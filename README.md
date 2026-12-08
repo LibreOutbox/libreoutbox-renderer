@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/libreoutbox/libreoutbox-renderer/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/libreoutbox/libreoutbox-renderer/actions/workflows/ci.yml)
 [![CodeQL](https://github.com/libreoutbox/libreoutbox-renderer/actions/workflows/codeql.yml/badge.svg?branch=main)](https://github.com/libreoutbox/libreoutbox-renderer/actions/workflows/codeql.yml)
-[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/libreoutbox/libreoutbox-renderer/badge)](https://scorecard.dev/viewer/?uri=github.com/libreoutbox/libreoutbox-renderer)
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/LibreOutbox/libreoutbox-renderer/badge)](https://scorecard.dev/viewer/?uri=github.com/LibreOutbox/libreoutbox-renderer)
 [![Release](https://img.shields.io/github/v/release/libreoutbox/libreoutbox-renderer?sort=semver)](https://github.com/libreoutbox/libreoutbox-renderer/releases)
 [![License: AGPL-3.0](https://img.shields.io/badge/license-AGPL--3.0-blue)](LICENSE)
 [![Node.js 26](https://img.shields.io/badge/node-26-339933?logo=nodedotjs&logoColor=white)](.nvmrc)
