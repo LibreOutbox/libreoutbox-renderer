@@ -8,9 +8,8 @@
       "initial-version": "1.0.0",
       "extra-files": [
         {
-          "type": "yaml",
-          "path": "openapi.yaml",
-          "jsonpath": "$.info.version"
+          "type": "generic",
+          "path": "openapi.yaml"
         }
       ]
     }
