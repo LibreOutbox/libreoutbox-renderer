@@ -2,7 +2,7 @@
 openapi: 3.1.0
 info:
   title: LibreOutbox Renderer API
-  version: 1.0.0
+  version: 1.0.0 # x-release-please-version
   description: >-
     Internal, stateless Handlebars rendering service of LibreOutbox. The backend never executes
     template code: it validates templates here when they are saved and renders emails in batches.
