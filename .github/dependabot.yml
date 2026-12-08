@@ -1,5 +1,6 @@
 # Dependency updates with a 7-day cooldown: compromised releases are usually detected and yanked
-# within days, so waiting avoids installing them.
+# within days, so waiting avoids installing them. Groups take only minor and patch updates; each major
+# update gets its own pull request, so one that is not supported yet does not block the others.
 version: 2
 updates:
   - package-ecosystem: npm
@@ -11,8 +12,10 @@ updates:
     groups:
       opentelemetry:
         patterns: ["@opentelemetry/*"]
+        update-types: ["minor", "patch"]
       tooling:
         dependency-type: development
+        update-types: ["minor", "patch"]
     commit-message:
       prefix: "build"
       include: scope
