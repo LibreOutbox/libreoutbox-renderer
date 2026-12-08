@@ -43,11 +43,11 @@ limits, or log leaks of template content or data are especially welcome.
 - Keep the container read-only, without capabilities, with `no-new-privileges` and CPU, memory and
   PID limits, as in `compose.yaml`. Do not give it egress.
 - Images are signed with Sigstore cosign and ship SLSA build provenance and an SBOM; verify them
-  before deploying:
+  before deploying (the certificate identity is case-sensitive):
 
   ```sh
   cosign verify ghcr.io/libreoutbox/libreoutbox-renderer:1.0.0 \
-    --certificate-identity https://github.com/libreoutbox/libreoutbox-renderer/.github/workflows/release.yml@refs/heads/main \
+    --certificate-identity https://github.com/LibreOutbox/libreoutbox-renderer/.github/workflows/release.yml@refs/heads/main \
     --certificate-oidc-issuer https://token.actions.githubusercontent.com
-  gh attestation verify oci://ghcr.io/libreoutbox/libreoutbox-renderer:1.0.0 --owner libreoutbox
+  gh attestation verify oci://ghcr.io/libreoutbox/libreoutbox-renderer:1.0.0 --owner LibreOutbox
   ```
