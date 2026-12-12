@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.0.1](https://github.com/LibreOutbox/libreoutbox-renderer/compare/v1.0.0...v1.0.1) (2026-12-12)
+
+
+### Bug Fixes
+
+* **image:** update the distroless Node.js base image ([#14](https://github.com/LibreOutbox/libreoutbox-renderer/issues/14)) ([ba52401](https://github.com/LibreOutbox/libreoutbox-renderer/commit/ba524014b614e31eb6771a2685d04be3e9fcf988))
+
 ## 1.0.0 (2026-12-08)
 
 
