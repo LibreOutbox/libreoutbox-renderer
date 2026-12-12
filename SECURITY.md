@@ -51,3 +51,5 @@ limits, or log leaks of template content or data are especially welcome.
     --certificate-oidc-issuer https://token.actions.githubusercontent.com
   gh attestation verify oci://ghcr.io/libreoutbox/libreoutbox-renderer:1.0.0 --owner LibreOutbox
   ```
+
+  Releases after 1.0.0 also attach the SBOM to the GitHub release as a CycloneDX file.
