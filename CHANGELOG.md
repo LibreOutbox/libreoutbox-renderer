@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.0.2](https://github.com/LibreOutbox/libreoutbox-renderer/compare/v1.0.1...v1.0.2) (2026-12-13)
+
+
+### Dependencies and build
+
+* **deps:** bump the opentelemetry group with 5 updates ([#17](https://github.com/LibreOutbox/libreoutbox-renderer/issues/17)) ([8edd67c](https://github.com/LibreOutbox/libreoutbox-renderer/commit/8edd67cd80d8c21c735083f128defaa6e168319c))
+
 ## [1.0.1](https://github.com/LibreOutbox/libreoutbox-renderer/compare/v1.0.0...v1.0.1) (2026-12-12)
 
 
