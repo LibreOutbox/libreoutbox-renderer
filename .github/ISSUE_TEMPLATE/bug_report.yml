@@ -11,7 +11,7 @@ body:
     attributes:
       label: Version
       description: Renderer version or image tag.
-      placeholder: ghcr.io/libreoutbox/libreoutbox-renderer:1.0.0
+      placeholder: ghcr.io/libreoutbox/libreoutbox-renderer:x.x.x
     validations:
       required: true
   - type: dropdown
