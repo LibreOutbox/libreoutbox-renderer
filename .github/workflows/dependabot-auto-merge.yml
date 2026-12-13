@@ -1,0 +1,89 @@
+# Approves Dependabot's minor and patch updates and turns on auto-merge, so GitHub merges them once
+# every required check has passed. Major updates, GitHub Actions updates and updates whose package
+# maintainers changed are left for a maintainer to review.
+#
+# Security model: runs on pull_request (never pull_request_target) and never checks out or runs pull
+# request code. It acts only when Dependabot opened the pull request and wrote every commit in it, and
+# it approves and merges only the commit it checked. The bot token is a Dependabot secret: merges made
+# with GITHUB_TOKEN would not start the workflows on main.
+name: Dependabot auto-merge
+
+on:
+  pull_request:
+
+permissions: {}
+
+concurrency:
+  group: dependabot-auto-merge-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  auto-merge:
+    name: Approve and auto-merge
+    if: github.event.pull_request.user.login == 'dependabot[bot]' && github.repository == 'LibreOutbox/libreoutbox-renderer'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    # The workflow token only reads the pull request; approving and merging use the bot token.
+    permissions:
+      contents: read # read the pull request's commits
+      pull-requests: read # read the pull request
+    steps:
+      - uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
+        with:
+          egress-policy: audit
+      # A pull request someone else has pushed to needs a maintainer's review.
+      - name: Check that Dependabot wrote every commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPOSITORY: ${{ github.repository }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          others=$(gh api --paginate "repos/$REPOSITORY/pulls/$PR_NUMBER/commits" \
+            --jq '[.[] | select(.author.login != "dependabot[bot]" or .commit.verification.verified != true)] | length')
+
+          if [ "$others" != "0" ]; then
+            echo "::error::$others commit(s) are not verified commits by Dependabot; review this pull request by hand."
+            exit 1
+          fi
+      - name: Read the update metadata
+        id: metadata
+        uses: dependabot/fetch-metadata@25dd0e34f4fe68f24cc83900b1fe3fe149efef98 # v3.1.0
+      - name: Decide whether the update may merge without review
+        id: decide
+        env:
+          UPDATE_TYPE: ${{ steps.metadata.outputs.update-type }}
+          ECOSYSTEM: ${{ steps.metadata.outputs.package-ecosystem }}
+          MAINTAINER_CHANGES: ${{ steps.metadata.outputs.maintainer-changes }}
+        run: |
+          allowed=false
+
+          case "$UPDATE_TYPE" in
+            version-update:semver-minor | version-update:semver-patch)
+              allowed=true
+              ;;
+            "")
+              # Docker digest updates of the same tag have no semver update type.
+              if [ "$ECOSYSTEM" = "docker" ] || [ "$ECOSYSTEM" = "docker_compose" ]; then
+                allowed=true
+              fi
+              ;;
+          esac
+
+          if [ "$ECOSYSTEM" = "github_actions" ] || [ "$MAINTAINER_CHANGES" = "true" ]; then
+            allowed=false
+          fi
+
+          echo "Update type: ${UPDATE_TYPE:-none}, ecosystem: $ECOSYSTEM, auto-merge: $allowed"
+          echo "allowed=$allowed" >> "$GITHUB_OUTPUT"
+      - name: Approve and enable auto-merge
+        if: steps.decide.outputs.allowed == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.AUTO_MERGE_TOKEN }}
+          REPOSITORY: ${{ github.repository }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          PR_URL: ${{ github.event.pull_request.html_url }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          gh api --method POST "repos/$REPOSITORY/pulls/$PR_NUMBER/reviews" \
+            -f event=APPROVE -f commit_id="$HEAD_SHA" > /dev/null
+          gh pr merge --auto --squash --match-head-commit "$HEAD_SHA" "$PR_URL"

@@ -46,10 +46,10 @@ limits, or log leaks of template content or data are especially welcome.
   before deploying (the certificate identity is case-sensitive):
 
   ```sh
-  cosign verify ghcr.io/libreoutbox/libreoutbox-renderer:1.0.0 \
+  cosign verify ghcr.io/libreoutbox/libreoutbox-renderer:x.x.x \
     --certificate-identity https://github.com/LibreOutbox/libreoutbox-renderer/.github/workflows/release.yml@refs/heads/main \
     --certificate-oidc-issuer https://token.actions.githubusercontent.com
-  gh attestation verify oci://ghcr.io/libreoutbox/libreoutbox-renderer:1.0.0 --owner LibreOutbox
+  gh attestation verify oci://ghcr.io/libreoutbox/libreoutbox-renderer:x.x.x --owner LibreOutbox
   ```
 
   Releases after 1.0.0 also attach the SBOM to the GitHub release as a CycloneDX file.

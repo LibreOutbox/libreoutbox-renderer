@@ -146,4 +146,6 @@ thousands of emails per second when scaled horizontally and must never be a sing
   Commit meaningful, working increments only.
 - Do not add `Co-Authored-By` trailers or other AI attribution lines to commit messages.
 - The project follows SemVer from `1.0.0`; release-please derives versions from the commits. A breaking
-  API change needs a new major version and a new path prefix (`/v2`).
+  API change needs a new major version and a new path prefix (`/v2`). `feat`, `fix` and `build` commits
+  open a release pull request, so use `build` only for changes to what ships (runtime dependencies, the
+  image) and `chore` for tooling.
