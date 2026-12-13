@@ -2,3 +2,9 @@
 * @libreoutbox/maintainers
 /.github/ @libreoutbox/maintainers
 /legal/ @libreoutbox/maintainers
+# Dependency manifests: libreoutbox-bot approves Dependabot's minor and patch updates, which merge
+# only after every required check passes (see workflows/dependabot-auto-merge.yml).
+/package.json @libreoutbox/maintainers @libreoutbox-bot
+/package-lock.json @libreoutbox/maintainers @libreoutbox-bot
+/Dockerfile @libreoutbox/maintainers @libreoutbox-bot
+/compose.yaml @libreoutbox/maintainers @libreoutbox-bot

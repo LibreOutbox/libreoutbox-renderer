@@ -1,12 +1,15 @@
 # Dependency updates with a 7-day cooldown: compromised releases are usually detected and yanked
 # within days, so waiting avoids installing them. Groups take only minor and patch updates; each major
 # update gets its own pull request, so one that is not supported yet does not block the others.
+# Minor and patch updates merge on their own once CI passes (see workflows/dependabot-auto-merge.yml).
+# Commit prefixes decide releases: build(deps) updates what ships and opens a release pull request;
+# chore(deps) and ci(deps) update tooling, tests and workflows and do not.
 version: 2
 updates:
   - package-ecosystem: npm
     directory: /
     schedule:
-      interval: weekly
+      interval: daily
     cooldown:
       default-days: 7
     groups:
@@ -18,23 +21,26 @@ updates:
         update-types: ["minor", "patch"]
     commit-message:
       prefix: "build"
+      prefix-development: "chore"
       include: scope
   - package-ecosystem: docker
     directory: /
     schedule:
-      interval: weekly
+      interval: daily
     cooldown:
       default-days: 7
     commit-message:
       prefix: "build"
+      include: scope
   - package-ecosystem: docker-compose
     directory: /
     schedule:
-      interval: weekly
+      interval: daily
     cooldown:
       default-days: 7
     commit-message:
-      prefix: "build"
+      prefix: "chore"
+      include: scope
   - package-ecosystem: github-actions
     directory: /
     schedule:
@@ -46,3 +52,4 @@ updates:
         patterns: ["*"]
     commit-message:
       prefix: "ci"
+      include: scope
