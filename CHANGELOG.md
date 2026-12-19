@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.0.3](https://github.com/LibreOutbox/libreoutbox-renderer/compare/v1.0.2...v1.0.3) (2026-12-18)
+
+
+### Dependencies and build
+
+* **deps:** bump fastify from 5.12.8 to 5.12.9 ([#28](https://github.com/LibreOutbox/libreoutbox-renderer/issues/28)) ([2db16bf](https://github.com/LibreOutbox/libreoutbox-renderer/commit/2db16bf38211be1372d051a5eedd116029edd94c))
+
 ## [1.0.2](https://github.com/LibreOutbox/libreoutbox-renderer/compare/v1.0.1...v1.0.2) (2026-12-13)
 
 
