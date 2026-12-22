@@ -39,7 +39,7 @@
     "@opentelemetry/resources": "3.1.2",
     "@opentelemetry/sdk-node": "0.302.0",
     "@opentelemetry/semantic-conventions": "1.45.0",
-    "fastify": "5.12.9",
+    "fastify": "5.12.10",
     "handlebars": "4.7.10",
     "parse5": "8.1.1",
     "pino": "10.4.0",
