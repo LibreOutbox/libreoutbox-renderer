@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.0.4](https://github.com/LibreOutbox/libreoutbox-renderer/compare/v1.0.3...v1.0.4) (2026-12-23)
+
+
+### Dependencies and build
+
+* **deps:** bump fastify from 5.12.9 to 5.12.10 ([#31](https://github.com/LibreOutbox/libreoutbox-renderer/issues/31)) ([bcac722](https://github.com/LibreOutbox/libreoutbox-renderer/commit/bcac7220b83324e804b2b16467591ab892555b20))
+* **deps:** bump the opentelemetry group with 5 updates ([#34](https://github.com/LibreOutbox/libreoutbox-renderer/issues/34)) ([9ed7561](https://github.com/LibreOutbox/libreoutbox-renderer/commit/9ed75617d13047b6d89a07e2c86e905a263f6a2d))
+
 ## [1.0.3](https://github.com/LibreOutbox/libreoutbox-renderer/compare/v1.0.2...v1.0.3) (2026-12-18)
 
 
