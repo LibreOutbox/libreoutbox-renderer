@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.1.0](https://github.com/LibreOutbox/libreoutbox-renderer/compare/v1.0.4...v1.1.0) (2026-12-28)
+
+
+### Features
+
+* add an endpoint that reports the running version ([#38](https://github.com/LibreOutbox/libreoutbox-renderer/issues/38)) ([23bcd17](https://github.com/LibreOutbox/libreoutbox-renderer/commit/23bcd17c252a91171322ca6e9c888f2ce3b2036b))
+
 ## [1.0.4](https://github.com/LibreOutbox/libreoutbox-renderer/compare/v1.0.3...v1.0.4) (2026-12-28)
 
 
