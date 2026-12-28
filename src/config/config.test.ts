@@ -38,6 +38,27 @@ describe("loadConfig", () => {
     expect(config.limits.maxIterations).toBe(5000);
   });
 
+  it.each([
+    [undefined, true],
+    ["", true],
+    ["true", true],
+    ["false", false],
+  ])("given version enabled %j when loaded then it is %s", (value, expected) => {
+    // WHEN
+    const config = loadConfig({ LIBREOUTBOX_RENDERER_VERSION_ENABLED: value }, 2);
+
+    // THEN
+    expect(config.versionEnabled).toBe(expected);
+  });
+
+  it("given an unknown version switch when loaded then it fails", () => {
+    // WHEN
+    const load = () => loadConfig({ LIBREOUTBOX_RENDERER_VERSION_ENABLED: "no" }, 2);
+
+    // THEN
+    expect(load).toThrow(ConfigError);
+  });
+
   it("given empty variables when loaded then they count as unset", () => {
     // GIVEN
     const env = { LIBREOUTBOX_RENDERER_TOKEN: "", LIBREOUTBOX_RENDERER_PORT: "" };

@@ -31,7 +31,10 @@ const renderOk: Runner = (job) =>
 
 let apps: ReturnType<typeof buildApp>[] = [];
 
-function app(runner: Runner = renderOk, options: { token?: string; ready?: boolean } = {}) {
+function app(
+  runner: Runner = renderOk,
+  options: { token?: string; ready?: boolean; version?: string } = {},
+) {
   const logger = createLogger({ level: "silent", version: "test" });
   const jobs = new JobService({
     runner: { run: (job) => runner(job) },
@@ -55,6 +58,7 @@ function app(runner: Runner = renderOk, options: { token?: string; ready?: boole
     maxBodyBytes: 64 * 1024,
     limits: { maxBatchItems: 3, engine: limits({ maxTemplateChars: 2048 }) },
     isReady: () => options.ready ?? true,
+    version: options.version,
   });
   apps.push(instance);
   return instance;
@@ -340,6 +344,35 @@ describe("authentication", () => {
     // THEN
     expect(response.statusCode).toBe(200);
     expect(response.json()).toEqual({ status: "UP" });
+  });
+});
+
+describe("GET /v1/version", () => {
+  it("given an exposed version when requested then it is returned", async () => {
+    // WHEN
+    const response = await app(renderOk, { version: "1.2.3" }).inject("/v1/version");
+
+    // THEN
+    expect(response.statusCode).toBe(200);
+    expect(response.json()).toEqual({ version: "1.2.3" });
+  });
+
+  it("given a version that is not exposed when requested then it responds 404", async () => {
+    // WHEN
+    const response = await app().inject("/v1/version");
+
+    // THEN
+    expect(response.statusCode).toBe(404);
+    expect(response.json()).toMatchObject({ error: { code: "NOT_FOUND" } });
+  });
+
+  it("given a configured token when requested without it then it responds 401", async () => {
+    // WHEN
+    const response = await app(renderOk, { token: TOKEN, version: "1.2.3" }).inject("/v1/version");
+
+    // THEN
+    expect(response.statusCode).toBe(401);
+    expect(response.body).not.toContain("1.2.3");
   });
 });
 

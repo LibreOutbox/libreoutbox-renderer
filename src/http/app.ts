@@ -21,6 +21,8 @@ export interface AppDependencies {
   readonly maxBodyBytes: number;
   readonly limits: SchemaLimits;
   readonly isReady: () => boolean;
+  /** The version `GET /v1/version` reports; undefined when it is not exposed. */
+  readonly version: string | undefined;
 }
 
 interface TemplateBody {
@@ -64,6 +66,10 @@ export function buildApp(deps: AppDependencies) {
   const handlers = createHandlers(deps);
 
   for (const spec of routeSpecs(deps.limits)) {
+    if (spec.id === "version" && deps.version === undefined) {
+      continue;
+    }
+
     app.route({
       method: spec.method,
       url: spec.url,
@@ -89,6 +95,7 @@ function createHandlers(deps: AppDependencies): Record<RouteId, Handler> {
       const result = await deps.jobs.render(body.template, body.partials ?? {}, body.items);
       return { items: result.items };
     },
+    version: () => Promise.resolve({ version: deps.version }),
     live: () => Promise.resolve({ status: "UP" }),
     ready: (_request, reply) => {
       const ready = deps.isReady();

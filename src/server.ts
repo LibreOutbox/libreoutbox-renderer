@@ -3,7 +3,7 @@ import type { Logger } from "pino";
 import type { RendererConfig } from "./config/config.ts";
 import { buildApp } from "./http/app.ts";
 import { JobService } from "./http/job-service.ts";
-import { APP_ROOT, WORKER_ENTRY } from "./paths.ts";
+import { APP_ROOT, packageVersion, WORKER_ENTRY } from "./paths.ts";
 import type { ProcessFactory } from "./pool/worker-pool.ts";
 import { WorkerPool } from "./pool/worker-pool.ts";
 import type { RendererMetrics } from "./telemetry/metrics.ts";
@@ -64,6 +64,7 @@ export async function createServer(
     maxBodyBytes: config.maxBodyBytes,
     limits: { maxBatchItems: config.maxBatchItems, engine: config.limits },
     isReady: () => pool.isReady(),
+    version: config.versionEnabled ? packageVersion() : undefined,
   });
 
   return {

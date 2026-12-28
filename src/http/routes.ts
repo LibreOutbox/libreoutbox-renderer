@@ -4,9 +4,10 @@ import {
   renderResponseSchema,
   validateRequestSchema,
   validateResponseSchema,
+  versionResponseSchema,
 } from "./schemas.ts";
 
-export type RouteId = "validate" | "render" | "live" | "ready";
+export type RouteId = "validate" | "render" | "version" | "live" | "ready";
 
 export interface ResponseSpec {
   readonly description: string;
@@ -19,7 +20,7 @@ export interface RouteSpec {
   readonly url: string;
   readonly summary: string;
   readonly description: string;
-  readonly tag: "Templates" | "Health";
+  readonly tag: "Templates" | "System" | "Health";
   readonly authenticated: boolean;
   readonly body?: Record<string, unknown>;
   readonly responses: Readonly<Record<number, ResponseSpec>>;
@@ -94,6 +95,24 @@ export function routeSpecs(limits: SchemaLimits): readonly RouteSpec[] {
           "TEMPLATE_INVALID (see templateErrors), or BATCH_TIMEOUT / BATCH_RESOURCE_LIMIT: the " +
             "batch exceeded its time or memory limit and no item was rendered; split the batch.",
         ),
+      },
+    },
+    {
+      id: "version",
+      method: "GET",
+      url: "/v1/version",
+      summary: "Running version",
+      description:
+        "The release this replica runs, so the backend can show it to administrators. Answers 404 " +
+        "when LIBREOUTBOX_RENDERER_VERSION_ENABLED is false.",
+      tag: "System",
+      authenticated: true,
+      responses: {
+        200: { description: "The running release.", schema: versionResponseSchema },
+        401: error(
+          "UNAUTHENTICATED: a token is configured and the bearer token is missing or wrong.",
+        ),
+        404: error("NOT_FOUND: the version is not exposed."),
       },
     },
     {
