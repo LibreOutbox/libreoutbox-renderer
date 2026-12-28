@@ -13,6 +13,7 @@ describe("buildOpenApi", () => {
     expect(Object.keys(document.paths as object)).toEqual([
       "/v1/validate",
       "/v1/render",
+      "/v1/version",
       "/health/live",
       "/health/ready",
     ]);

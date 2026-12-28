@@ -50,6 +50,7 @@ export function buildOpenApi(limits: SchemaLimits, version: string): Json {
     servers: [{ url: "http://renderer:8090", description: "Internal service name" }],
     tags: [
       { name: "Templates", description: "Validate and render templates." },
+      { name: "System", description: "The running release." },
       { name: "Health", description: "Probes for orchestrators." },
     ],
     paths,

@@ -90,6 +90,8 @@ below is defence in depth; never weaken one because another exists.
   sizes and durations only. Error messages returned to the backend must not echo data values.
 - Authentication is off by default (internal network only). When `LIBREOUTBOX_RENDERER_TOKEN` is set,
   every `/v1` request needs it as a bearer token, compared in constant time.
+- `GET /v1/version` is the only response that names the running version; it does not exist when
+  `LIBREOUTBOX_RENDERER_VERSION_ENABLED` is `false`. Never add the version to health or error responses.
 - Tests replay known Handlebars exploits (prototype pollution, RCE gadgets such as CVE-2019-19919,
   CVE-2021-23369, CVE-2021-23383). Add a regression test for every new advisory.
 

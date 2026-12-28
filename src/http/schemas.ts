@@ -239,6 +239,15 @@ export const healthResponseSchema: JsonSchema = {
   properties: { status: { type: "string", enum: ["UP", "DOWN"] } },
 };
 
+export const versionResponseSchema: JsonSchema = {
+  type: "object",
+  additionalProperties: false,
+  required: ["version"],
+  properties: {
+    version: { type: "string", description: "The release that is running.", examples: ["1.0.4"] },
+  },
+};
+
 /** Shared schemas registered with Fastify and emitted as OpenAPI components. */
 export const sharedSchemas: readonly JsonSchema[] = [
   templateErrorSchema,

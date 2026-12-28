@@ -24,6 +24,7 @@ function schema(cpus: number) {
         .enum(["fatal", "error", "warn", "info", "debug", "trace", "silent"])
         .default("info"),
       LIBREOUTBOX_RENDERER_ENVIRONMENT: z.string().max(64).optional(),
+      LIBREOUTBOX_RENDERER_VERSION_ENABLED: z.enum(["true", "false"]).default("true"),
 
       LIBREOUTBOX_RENDERER_MAX_CONCURRENCY: integer(1, 256, cpus),
       LIBREOUTBOX_RENDERER_WARM_PROCESSES: integer(0, 256, cpus),
@@ -73,6 +74,8 @@ export interface RendererConfig {
   readonly token: string | undefined;
   readonly logLevel: string;
   readonly environment: string | undefined;
+  /** Whether `GET /v1/version` exists. */
+  readonly versionEnabled: boolean;
   readonly maxBodyBytes: number;
   readonly maxBatchItems: number;
   readonly pool: PoolConfig;
@@ -117,6 +120,7 @@ export function loadConfig(
     token: e.LIBREOUTBOX_RENDERER_TOKEN,
     logLevel: e.LIBREOUTBOX_RENDERER_LOG_LEVEL,
     environment: e.LIBREOUTBOX_RENDERER_ENVIRONMENT,
+    versionEnabled: e.LIBREOUTBOX_RENDERER_VERSION_ENABLED === "true",
     maxBodyBytes: e.LIBREOUTBOX_RENDERER_MAX_BODY_BYTES,
     maxBatchItems: e.LIBREOUTBOX_RENDERER_MAX_BATCH_ITEMS,
     pool: {

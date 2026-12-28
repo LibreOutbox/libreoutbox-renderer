@@ -43,6 +43,8 @@ servers:
 tags:
   - name: Templates
     description: Validate and render templates.
+  - name: System
+    description: The running release.
   - name: Health
     description: Probes for orchestrators.
 paths:
@@ -183,6 +185,45 @@ paths:
         "503":
           description: RENDERER_BUSY (all render processes busy, queue full) or RENDERER_UNAVAILABLE (shutting
             down). Retry after the Retry-After header, preferably on another replica.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+  /v1/version:
+    get:
+      operationId: version
+      tags:
+        - System
+      summary: Running version
+      description: The release this replica runs, so the backend can show it to administrators. Answers
+        404 when LIBREOUTBOX_RENDERER_VERSION_ENABLED is false.
+      security:
+        - {}
+        - bearerToken: []
+      responses:
+        "200":
+          description: The running release.
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                required:
+                  - version
+                properties:
+                  version:
+                    type: string
+                    description: The release that is running.
+                    examples:
+                      - 1.0.4
+        "401":
+          description: "UNAUTHENTICATED: a token is configured and the bearer token is missing or wrong."
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "404":
+          description: "NOT_FOUND: the version is not exposed."
           content:
             application/json:
               schema:
